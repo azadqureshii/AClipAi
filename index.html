@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AClipAi - AI Video Clipper</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+}
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263047;
+}
+.logo { font-size: 25px; font-weight: bold; color: #8b9cff; }
+.hero { text-align: center; padding: 75px 20px; }
+h1 { font-size: 42px; }
+p { color: #b5bfd3; line-height: 1.6; }
+button {
+  background: #665cff;
+  color: white;
+  padding: 15px 25px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.panel {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #141d30;
+  border-radius: 15px;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  background: #080d19;
+  color: white;
+  border: 1px solid #39445e;
+  border-radius: 8px;
+}
+footer { text-align: center; padding: 30px; color: #8994aa; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AClipAi</div>
+  <div>AI Video Clipper</div>
+</header>
+
+<section class="hero">
+  <h1>Turn Long Videos Into Viral Shorts</h1>
+  <p>AI-powered video clipping platform.</p>
+  <button onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">
+    Get Started
+  </button>
+</section>
+
+<section class="panel" id="upload">
+  <h2>Start Creating Clips</h2>
+  <p>Choose your video to get started.</p>
+  <input type="file" accept="video/*" id="video">
+  <button onclick="startClipping()">Upload Video</button>
+  <p id="message"></p>
+</section>
+
+<footer>© 2026 AClipAi. All rights reserved.</footer>
+
+<script>
+function startClipping() {
+  const file = document.getElementById('video').files[0];
+  document.getElementById('message').textContent =
+    file ? "Video selected: " + file.name + ". AI processing will be added next." :
+    "Please select a video first.";
+}
+</script>
+</body>
+</html>
