@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AClipAi - AI Video Studio</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090d18;color:#f5f7ff;font-family:Arial,sans-serif}
@@ -27,10 +27,12 @@ label{display:block;color:#cbd8ed;margin-top:12px}
 .page{display:none}
 .page.show{display:block}
 .small{font-size:12px;color:#9baac4}
-.status{padding:12px;background:#142b3c;border-radius:9px;margin-top:12px}
+.status{padding:12px;background:#142b3c;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#8b9ab3}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -46,7 +48,7 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 <button class="tab" onclick="showPage('creator',this)">Creator Tools</button>
 <button class="tab" onclick="showPage('plans',this)">Plans</button>
 <button class="tab" onclick="showPage('account',this)">My Account</button>
-<button class="tab" onclick="showPage('admin',this)">Admin</button>
+<button class="tab hidden" id="adminTab" onclick="showPage('admin',this)">👑 Owner Admin</button>
 </nav>
 
 <main>
@@ -54,12 +56,38 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 <section id="home" class="page show">
 <h1>Welcome to AClipAi 🚀</h1>
 <p>Your all-in-one AI video creation platform.</p>
-<div class="grid">
-<div class="card"><h2>🎬 AI Video Clipper</h2><p>Long video se short clips banane ka tool.</p><button onclick="go('clipper')">Open Clipper</button></div>
-<div class="card"><h2>✍️ Script to Video</h2><p>Text script se video banane ka tool.</p><button onclick="go('script')">Create Video</button></div>
-<div class="card"><h2>🎨 Video Editor</h2><p>Captions, voice, format aur editing.</p><button onclick="go('editor')">Open Editor</button></div>
-<div class="card"><h2>📈 Creator Tools</h2><p>Titles, hashtags aur thumbnails.</p><button onclick="go('creator')">Open Tools</button></div>
+
+<div class="card">
+<h2 id="welcomeUser">Welcome Creator!</h2>
+<p id="connectionStatus">Connecting to AClipAi...</p>
 </div>
+
+<div class="grid">
+<div class="card">
+<h2>🎬 AI Video Clipper</h2>
+<p>Long video se short clips banane ka tool.</p>
+<button onclick="go('clipper')">Open Clipper</button>
+</div>
+
+<div class="card">
+<h2>✍️ Script to Video</h2>
+<p>Text script se video banane ka tool.</p>
+<button onclick="go('script')">Create Video</button>
+</div>
+
+<div class="card">
+<h2>🎨 Video Editor</h2>
+<p>Captions, voice, format aur editing.</p>
+<button onclick="go('editor')">Open Editor</button>
+</div>
+
+<div class="card">
+<h2>📈 Creator Tools</h2>
+<p>Titles, hashtags aur thumbnails.</p>
+<button onclick="go('creator')">Open Tools</button>
+</div>
+</div>
+
 <div class="card">
 <h2>All-in-One AI Studio</h2>
 <p>Upload video, create clips, generate scripts and prepare content for YouTube, Instagram and Facebook.</p>
@@ -72,14 +100,19 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 <h2>Upload Long Video</h2>
 <input type="file" id="longVideo" accept="video/*">
 <video id="videoPreview" controls style="width:100%;max-height:300px;display:none"></video>
+
 <label>Number of clips</label>
 <select><option>5 Clips</option><option>10 Clips</option><option>15 Clips</option><option>20 Clips</option></select>
+
 <label>Clip duration</label>
 <select><option>30 Seconds</option><option>45 Seconds</option><option>60 Seconds</option><option>90 Seconds</option></select>
+
 <label>Video format</label>
 <select><option>9:16 Shorts / Reels</option><option>16:9 YouTube</option><option>1:1 Square</option></select>
+
 <label>Caption language</label>
 <select><option>Hindi</option><option>Hinglish</option><option>English</option></select>
+
 <button class="primary" onclick="demo('AI Clipper')">Find Best Moments & Create Clips</button>
 </div>
 </section>
@@ -89,24 +122,35 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 <div class="card">
 <h2>Write Your Script</h2>
 <textarea placeholder="Yahan apni story ya video script likho..."></textarea>
+
 <label>Video duration</label>
-<select><option>1 Minute</option><option>3 Minutes</option><option>5 Minutes</option><option>10 Minutes</option><option>Script ke hisaab se</option></select>
+<select>
+<option>1 Minute</option><option>3 Minutes</option><option>5 Minutes</option>
+<option>10 Minutes</option><option>Script ke hisaab se</option>
+</select>
+
 <label>Video style</label>
 <select>
-<option>Hollywood Cinematic</option>
-<option>Realistic</option>
-<option>2D Cartoon</option>
-<option>3D Animation</option>
-<option>Love Story</option>
-<option>Gaming</option>
-<option>Documentary</option>
+<option>Hollywood Cinematic</option><option>Realistic</option>
+<option>2D Cartoon</option><option>3D Animation</option>
+<option>Love Story</option><option>Gaming</option><option>Documentary</option>
 </select>
+
 <label>AI Voice</label>
-<select><option>Hindi Male</option><option>Hindi Female</option><option>English Male</option><option>English Female</option><option>No Voice</option></select>
+<select>
+<option>Hindi Male</option><option>Hindi Female</option>
+<option>English Male</option><option>English Female</option><option>No Voice</option>
+</select>
+
 <label>Animation</label>
-<select><option>Smooth Animation</option><option>Realistic Movement</option><option>Character Lip Sync</option><option>Cinematic Transitions</option></select>
+<select>
+<option>Smooth Animation</option><option>Realistic Movement</option>
+<option>Character Lip Sync</option><option>Cinematic Transitions</option>
+</select>
+
 <label>Aspect Ratio</label>
 <select><option>9:16 Shorts</option><option>16:9 Landscape</option><option>1:1 Square</option></select>
+
 <button class="primary" onclick="demo('Script to Video')">Generate AI Video</button>
 </div>
 </section>
@@ -116,16 +160,22 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 <div class="card">
 <h2>Upload Video for Editing</h2>
 <input type="file" accept="video/*">
+
 <label>Subtitles</label>
 <select><option>Auto Hindi Captions</option><option>Hinglish Captions</option><option>English Captions</option><option>Off</option></select>
+
 <label>Voice Over</label>
 <select><option>Hindi Male AI Voice</option><option>Hindi Female AI Voice</option><option>English AI Voice</option><option>Original Audio</option></select>
+
 <label>Background Music</label>
 <select><option>Cinematic</option><option>Emotional</option><option>Motivational</option><option>Gaming</option><option>No Music</option></select>
+
 <label>Transitions</label>
 <select><option>Smooth</option><option>Cinematic</option><option>Fade</option><option>Zoom</option></select>
+
 <label>Output Quality</label>
 <select><option>720p</option><option>1080p Full HD</option><option>4K (if supported)</option></select>
+
 <button class="primary" onclick="demo('Video Editor')">Apply Editing</button>
 </div>
 </section>
@@ -133,16 +183,38 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 <section id="creator" class="page">
 <h1>📈 Creator Tools</h1>
 <div class="grid">
-<div class="card"><h2>Thumbnail Maker</h2><input type="text" placeholder="Thumbnail text"><button onclick="demo('Thumbnail Maker')">Create Thumbnail</button></div>
-<div class="card"><h2>Title Generator</h2><textarea placeholder="Video topic"></textarea><button onclick="demo('Title Generator')">Generate Titles</button></div>
-<div class="card"><h2>Hashtag Generator</h2><input placeholder="Video topic"><button onclick="demo('Hashtag Generator')">Generate Hashtags</button></div>
-<div class="card"><h2>AI Script Writer</h2><textarea placeholder="Video topic likho"></textarea><button onclick="demo('AI Script Writer')">Write Script</button></div>
+
+<div class="card">
+<h2>Thumbnail Maker</h2>
+<input type="text" placeholder="Thumbnail text">
+<button onclick="demo('Thumbnail Maker')">Create Thumbnail</button>
+</div>
+
+<div class="card">
+<h2>Title Generator</h2>
+<textarea placeholder="Video topic"></textarea>
+<button onclick="demo('Title Generator')">Generate Titles</button>
+</div>
+
+<div class="card">
+<h2>Hashtag Generator</h2>
+<input placeholder="Video topic">
+<button onclick="demo('Hashtag Generator')">Generate Hashtags</button>
+</div>
+
+<div class="card">
+<h2>AI Script Writer</h2>
+<textarea placeholder="Video topic likho"></textarea>
+<button onclick="demo('AI Script Writer')">Write Script</button>
+</div>
+
 </div>
 </section>
 
 <section id="plans" class="page">
 <h1>💎 Subscription Plans</h1>
-<p>Illustrative plans. Actual payment activation will be connected later.</p>
+<p>Plans are displayed for future payment integration.</p>
+
 <div class="grid">
 <div class="card"><h2>Daily</h2><h1>₹49</h1><p>Daily access plan</p><button onclick="demo('Daily Plan')">Choose Plan</button></div>
 <div class="card"><h2>Weekly</h2><h1>₹199</h1><p>7 days access</p><button onclick="demo('Weekly Plan')">Choose Plan</button></div>
@@ -153,70 +225,361 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 
 <section id="account" class="page">
 <h1>👤 My Account</h1>
-<div class="card">
-<label>Email</label><input type="email" placeholder="Your email">
-<label>Password</label><input type="password" placeholder="Password">
-<button onclick="demo('Login')">Login</button>
-<button onclick="demo('Registration')">Create Account</button>
-<h2>My Subscription</h2><p>Plan: Not activated</p>
-<h2>Payment History</h2><p>No payments yet.</p>
+
+<div class="card" id="authBox">
+<h2>Create Account / Login</h2>
+
+<label>Email</label>
+<input type="email" id="authEmail" placeholder="Your email" autocomplete="email">
+
+<label>Password</label>
+<input type="password" id="authPassword" placeholder="Password (minimum 6 characters)" autocomplete="current-password">
+
+<button class="primary" onclick="registerUser()">Create Account</button>
+<button onclick="loginUser()">Login</button>
+
+<div id="authMessage" class="status" style="display:none"></div>
+</div>
+
+<div class="card hidden" id="loggedBox">
+<h2>Account Details</h2>
+<p>Email: <strong id="userEmail"></strong></p>
+<p id="userPlan">Plan: Not activated</p>
+<p id="ownerStatus">Account type: Creator</p>
+<button onclick="logoutUser()">Logout</button>
 </div>
 </section>
 
 <section id="admin" class="page">
 <h1>👑 Owner Admin Dashboard</h1>
 <div class="card">
-<p>Owner dashboard design. Real owner-only security requires server-side authentication.</p>
-<label>Admin email</label><input type="email" placeholder="Owner email">
-<label>Admin password</label><input type="password" placeholder="Admin password">
-<button onclick="demo('Admin Login')">Admin Login</button>
-<h2>Admin Controls</h2>
-<ul>
-<li>Manage Users</li>
-<li>Manage Subscription Plans</li>
-<li>Payment Records</li>
-<li>Approve / Block Users</li>
-<li>Manage AI Usage Limits</li>
-<li>Monitor Video Jobs</li>
-<li>Platform Settings</li>
-</ul>
+<h2>Owner Verification</h2>
+<p id="adminIdentity">Checking owner access...</p>
+</div>
+
+<div class="grid">
+<div class="card"><h2>👥 Users</h2><p>User management</p><button onclick="demo('User Management')">Manage Users</button></div>
+<div class="card"><h2>💎 Plans</h2><p>Subscription management</p><button onclick="demo('Subscription Management')">Manage Plans</button></div>
+<div class="card"><h2>💳 Payments</h2><p>Payment records</p><button onclick="demo('Payment Records')">View Payments</button></div>
+<div class="card"><h2>🚫 User Access</h2><p>Approve or block users</p><button onclick="demo('User Access')">Manage Access</button></div>
+<div class="card"><h2>⚙️ AI Limits</h2><p>AI usage settings</p><button onclick="demo('AI Usage Limits')">Manage Limits</button></div>
+<div class="card"><h2>🎬 Video Jobs</h2><p>Monitor video jobs</p><button onclick="demo('Video Jobs')">Monitor Jobs</button></div>
 </div>
 </section>
 
 <div id="message" class="status" style="display:none"></div>
+
 </main>
 
 <footer>
 AClipAi © 2026 | AI Video Studio
-<p class="small">AI processing, secure payments and account services require backend integration.</p>
+<p class="small">Secure authentication powered by Supabase.</p>
+<p class="small">AI processing and payment gateway integration are future steps.</p>
 </footer>
 
+<!-- Supabase Client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
+// =====================================
+// ACLIPAI SUPABASE CONNECTION
+// =====================================
+
+const SUPABASE_URL = "https://wzlvsnrepomhhhajdgyd.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xh8MCQ1-EHREnAkbaSevsA_KG0V5nGn";
+
+const sb = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentUser = null;
+let isOwner = false;
+
+// =====================================
+// PAGE NAVIGATION
+// =====================================
+
 function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-document.getElementById(id).classList.add('show');
-document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
+
+if(id === "admin" && !isOwner){
+alert("Owner access only.");
+return;
+}
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("show");
+});
+
+document.getElementById(id).classList.add("show");
+
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.remove("active");
+});
+
+if(btn) btn.classList.add("active");
+
 window.scrollTo(0,0);
 }
+
 function go(id){
-showPage(id,document.querySelector('.tab[onclick*="'+id+'"]'));
+let tab = document.querySelector('.tab[onclick*="'+id+'"]');
+showPage(id,tab);
 }
+
+// =====================================
+// MESSAGE
+// =====================================
+
+function showAuthMessage(message){
+const box = document.getElementById("authMessage");
+box.style.display = "block";
+box.innerText = message;
+}
+
 function demo(name){
-let m=document.getElementById('message');
-m.style.display='block';
-m.innerText=name+' ka interface ready hai. Asli AI processing aur payment ke liye backend connect karna baaki hai.';
-m.scrollIntoView({behavior:'smooth'});
+const m = document.getElementById("message");
+m.style.display = "block";
+m.innerText = name + " ka interface ready hai. Asli AI processing ke liye AI backend connect karna baaki hai.";
+m.scrollIntoView({behavior:"smooth"});
 }
-document.getElementById('longVideo').addEventListener('change',function(){
-let file=this.files[0];
-if(file){
-let v=document.getElementById('videoPreview');
-v.src=URL.createObjectURL(file);
-v.style.display='block';
+
+// =====================================
+// SIGN UP
+// =====================================
+
+async function registerUser(){
+
+const email = document.getElementById("authEmail").value.trim();
+const password = document.getElementById("authPassword").value;
+
+if(!email || !password){
+showAuthMessage("Email aur password dono bharo.");
+return;
 }
+
+if(password.length < 6){
+showAuthMessage("Password minimum 6 characters ka hona chahiye.");
+return;
+}
+
+showAuthMessage("Account create ho raha hai...");
+
+const {data,error} = await sb.auth.signUp({
+email:email,
+password:password
 });
+
+if(error){
+showAuthMessage("Error: " + error.message);
+return;
+}
+
+if(data.session){
+await refreshAuth();
+showAuthMessage("Account successfully created!");
+}else{
+showAuthMessage("Account request successful. Email verification link check karo, phir login karo.");
+}
+}
+
+// =====================================
+// LOGIN
+// =====================================
+
+async function loginUser(){
+
+const email = document.getElementById("authEmail").value.trim();
+const password = document.getElementById("authPassword").value;
+
+if(!email || !password){
+showAuthMessage("Email aur password bharo.");
+return;
+}
+
+showAuthMessage("Login ho raha hai...");
+
+const {data,error} = await sb.auth.signInWithPassword({
+email:email,
+password:password
+});
+
+if(error){
+showAuthMessage("Login failed: " + error.message);
+return;
+}
+
+await refreshAuth();
+showAuthMessage("Login successful!");
+}
+
+// =====================================
+// LOGOUT
+// =====================================
+
+async function logoutUser(){
+
+const {error} = await sb.auth.signOut();
+
+if(error){
+alert(error.message);
+return;
+}
+
+currentUser = null;
+isOwner = false;
+updateAccountUI();
+go("home");
+
+alert("Logout successful.");
+}
+
+// =====================================
+// CHECK OWNER ACCESS
+// =====================================
+
+async function checkOwner(user){
+
+isOwner = false;
+
+if(!user) return;
+
+const {data,error} = await sb
+.from("owner_admins")
+.select("user_id")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(error){
+console.error("Owner check failed:",error.message);
+document.getElementById("adminIdentity").innerText =
+"Owner verification unavailable. Check database permissions.";
+return;
+}
+
+isOwner = !!data;
+
+}
+
+// =====================================
+// UPDATE ACCOUNT UI
+// =====================================
+
+function updateAccountUI(){
+
+const authBox = document.getElementById("authBox");
+const loggedBox = document.getElementById("loggedBox");
+const adminTab = document.getElementById("adminTab");
+
+if(currentUser){
+
+authBox.classList.add("hidden");
+loggedBox.classList.remove("hidden");
+
+document.getElementById("userEmail").innerText = currentUser.email || "";
+document.getElementById("welcomeUser").innerText = "Welcome " + (currentUser.email || "Creator");
+document.getElementById("connectionStatus").innerText = "Supabase connected. You are logged in.";
+
+document.getElementById("ownerStatus").innerText =
+isOwner ? "Account type: OWNER ADMIN 👑" : "Account type: Creator";
+
+adminTab.classList.toggle("hidden",!isOwner);
+
+if(isOwner){
+document.getElementById("adminIdentity").innerText =
+"Owner verified: " + currentUser.email;
+}
+
+}else{
+
+authBox.classList.remove("hidden");
+loggedBox.classList.add("hidden");
+adminTab.classList.add("hidden");
+
+document.getElementById("welcomeUser").innerText = "Welcome Creator!";
+document.getElementById("connectionStatus").innerText = "Please login or create an account.";
+document.getElementById("adminIdentity").innerText = "Login required.";
+
+}
+
+}
+
+// =====================================
+// REFRESH SESSION
+// =====================================
+
+async function refreshAuth(){
+
+const {data,error} = await sb.auth.getSession();
+
+if(error){
+console.error(error.message);
+return;
+}
+
+currentUser = data.session ? data.session.user : null;
+
+if(currentUser){
+await checkOwner(currentUser);
+}else{
+isOwner = false;
+}
+
+updateAccountUI();
+
+}
+
+// =====================================
+// AUTH STATE LISTENER
+// =====================================
+
+sb.auth.onAuthStateChange((event,session)=>{
+
+setTimeout(async()=>{
+
+currentUser = session ? session.user : null;
+
+if(currentUser){
+await checkOwner(currentUser);
+}else{
+isOwner = false;
+}
+
+updateAccountUI();
+
+},0);
+
+});
+
+// =====================================
+// VIDEO PREVIEW
+// =====================================
+
+document.getElementById("longVideo").addEventListener("change",function(){
+
+const file = this.files[0];
+
+if(file){
+
+const video = document.getElementById("videoPreview");
+
+video.src = URL.createObjectURL(file);
+video.style.display = "block";
+
+}
+
+});
+
+// =====================================
+// START ACLIPAI
+// =====================================
+
+refreshAuth();
+
 </script>
+
 </body>
   </html>
   
