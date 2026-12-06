@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +31,7 @@ label{display:block;color:#cbd8ed;margin-top:12px}
 .status{padding:12px;background:#142b3c;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#8b9ab3}
 .hidden{display:none!important}
+.owner-plan{color:#55e6a5;font-weight:bold}
 </style>
 </head>
 
@@ -213,7 +215,12 @@ footer{text-align:center;padding:30px;color:#8b9ab3}
 
 <section id="plans" class="page">
 <h1>💎 Subscription Plans</h1>
-<p>Plans are displayed for future payment integration.</p>
+<div class="card">
+<h2>👑 Owner Lifetime Free</h2>
+<p>Verified platform owner ke liye Lifetime Free account plan.</p>
+</div>
+
+<p>Other users ke liye proposed subscription plans:</p>
 
 <div class="grid">
 <div class="card"><h2>Daily</h2><h1>₹49</h1><p>Daily access plan</p><button onclick="demo('Daily Plan')">Choose Plan</button></div>
@@ -277,17 +284,10 @@ AClipAi © 2026 | AI Video Studio
 <p class="small">AI processing and payment gateway integration are future steps.</p>
 </footer>
 
-<!-- Supabase Client -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
-// =====================================
-// ACLIPAI SUPABASE CONNECTION
-// =====================================
-
 const SUPABASE_URL = "https://wzlvsnrepomhhhajdgyd.supabase.co";
-
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xh8MCQ1-EHREnAkbaSevsA_KG0V5nGn";
 
 const sb = window.supabase.createClient(
@@ -298,12 +298,7 @@ SUPABASE_PUBLISHABLE_KEY
 let currentUser = null;
 let isOwner = false;
 
-// =====================================
-// PAGE NAVIGATION
-// =====================================
-
 function showPage(id,btn){
-
 if(id === "admin" && !isOwner){
 alert("Owner access only.");
 return;
@@ -320,7 +315,6 @@ b.classList.remove("active");
 });
 
 if(btn) btn.classList.add("active");
-
 window.scrollTo(0,0);
 }
 
@@ -328,10 +322,6 @@ function go(id){
 let tab = document.querySelector('.tab[onclick*="'+id+'"]');
 showPage(id,tab);
 }
-
-// =====================================
-// MESSAGE
-// =====================================
 
 function showAuthMessage(message){
 const box = document.getElementById("authMessage");
@@ -346,12 +336,7 @@ m.innerText = name + " ka interface ready hai. Asli AI processing ke liye AI bac
 m.scrollIntoView({behavior:"smooth"});
 }
 
-// =====================================
-// SIGN UP
-// =====================================
-
 async function registerUser(){
-
 const email = document.getElementById("authEmail").value.trim();
 const password = document.getElementById("authPassword").value;
 
@@ -385,12 +370,7 @@ showAuthMessage("Account request successful. Email verification link check karo,
 }
 }
 
-// =====================================
-// LOGIN
-// =====================================
-
 async function loginUser(){
-
 const email = document.getElementById("authEmail").value.trim();
 const password = document.getElementById("authPassword").value;
 
@@ -415,12 +395,7 @@ await refreshAuth();
 showAuthMessage("Login successful!");
 }
 
-// =====================================
-// LOGOUT
-// =====================================
-
 async function logoutUser(){
-
 const {error} = await sb.auth.signOut();
 
 if(error){
@@ -432,18 +407,11 @@ currentUser = null;
 isOwner = false;
 updateAccountUI();
 go("home");
-
 alert("Logout successful.");
 }
 
-// =====================================
-// CHECK OWNER ACCESS
-// =====================================
-
 async function checkOwner(user){
-
 isOwner = false;
-
 if(!user) return;
 
 const {data,error} = await sb
@@ -460,21 +428,15 @@ return;
 }
 
 isOwner = !!data;
-
 }
 
-// =====================================
-// UPDATE ACCOUNT UI
-// =====================================
-
 function updateAccountUI(){
-
 const authBox = document.getElementById("authBox");
 const loggedBox = document.getElementById("loggedBox");
 const adminTab = document.getElementById("adminTab");
+const userPlan = document.getElementById("userPlan");
 
 if(currentUser){
-
 authBox.classList.add("hidden");
 loggedBox.classList.remove("hidden");
 
@@ -482,36 +444,41 @@ document.getElementById("userEmail").innerText = currentUser.email || "";
 document.getElementById("welcomeUser").innerText = "Welcome " + (currentUser.email || "Creator");
 document.getElementById("connectionStatus").innerText = "Supabase connected. You are logged in.";
 
-document.getElementById("ownerStatus").innerText =
-isOwner ? "Account type: OWNER ADMIN 👑" : "Account type: Creator";
-
-adminTab.classList.toggle("hidden",!isOwner);
-
 if(isOwner){
+userPlan.innerText = "Plan: LIFETIME FREE 👑";
+userPlan.classList.add("owner-plan");
+
+document.getElementById("ownerStatus").innerText =
+"Account type: OWNER ADMIN 👑";
+
+adminTab.classList.remove("hidden");
+
 document.getElementById("adminIdentity").innerText =
 "Owner verified: " + currentUser.email;
-}
-
 }else{
+userPlan.innerText = "Plan: Not activated";
+userPlan.classList.remove("owner-plan");
 
+document.getElementById("ownerStatus").innerText =
+"Account type: Creator";
+
+adminTab.classList.add("hidden");
+}
+}else{
 authBox.classList.remove("hidden");
 loggedBox.classList.add("hidden");
 adminTab.classList.add("hidden");
 
+userPlan.innerText = "Plan: Not activated";
+userPlan.classList.remove("owner-plan");
+
 document.getElementById("welcomeUser").innerText = "Welcome Creator!";
 document.getElementById("connectionStatus").innerText = "Please login or create an account.";
 document.getElementById("adminIdentity").innerText = "Login required.";
-
 }
-
 }
-
-// =====================================
-// REFRESH SESSION
-// =====================================
 
 async function refreshAuth(){
-
 const {data,error} = await sb.auth.getSession();
 
 if(error){
@@ -528,17 +495,10 @@ isOwner = false;
 }
 
 updateAccountUI();
-
 }
 
-// =====================================
-// AUTH STATE LISTENER
-// =====================================
-
 sb.auth.onAuthStateChange((event,session)=>{
-
 setTimeout(async()=>{
-
 currentUser = session ? session.user : null;
 
 if(currentUser){
@@ -548,38 +508,21 @@ isOwner = false;
 }
 
 updateAccountUI();
-
 },0);
-
 });
 
-// =====================================
-// VIDEO PREVIEW
-// =====================================
-
 document.getElementById("longVideo").addEventListener("change",function(){
-
 const file = this.files[0];
 
 if(file){
-
 const video = document.getElementById("videoPreview");
-
 video.src = URL.createObjectURL(file);
 video.style.display = "block";
-
 }
-
 });
 
-// =====================================
-// START ACLIPAI
-// =====================================
-
 refreshAuth();
-
 </script>
 
 </body>
-  </html>
-  
+</html>
