@@ -1,528 +1,362 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AClipAi - AI Video Studio</title>
-
+<title>AClipAi - AI Creative Studio</title>
 <style>
+:root{
+ --bg:#090b14;--panel:#111522;--panel2:#171c2d;
+ --line:#252c40;--text:#f5f6ff;--muted:#929bb3;
+ --purple:#8764ff;--blue:#397bff;--green:#39d6a0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#f5f7ff;font-family:Arial,sans-serif}
-header{padding:20px;background:#111a2d;border-bottom:1px solid #27334c;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#62d8ff}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px}
-button,.tab{background:#18243b;color:white;border:1px solid #34425f;padding:11px 14px;border-radius:9px;cursor:pointer}
-button:hover,.tab:hover{background:#285078}
-.active{background:#087ca7!important}
-main{max-width:1100px;margin:auto;padding:18px}
-h1{font-size:27px}
-h2{font-size:20px;color:#70dfff}
-p{color:#b5c1d8;line-height:1.5}
-.card{background:#111a2d;border:1px solid #293650;border-radius:15px;padding:18px;margin:13px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#080f1e;color:white;border:1px solid #34425f;border-radius:9px}
-textarea{min-height:130px;resize:vertical}
-label{display:block;color:#cbd8ed;margin-top:12px}
-.primary{background:#087ca7;border:0;font-weight:bold}
-.page{display:none}
-.page.show{display:block}
-.small{font-size:12px;color:#9baac4}
-.status{padding:12px;background:#142b3c;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
-footer{text-align:center;padding:30px;color:#8b9ab3}
-.hidden{display:none!important}
-.owner-plan{color:#55e6a5;font-weight:bold}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.topbar{height:65px;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 20px;background:#0d101b;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#987aff}
+.topright{display:flex;gap:10px;align-items:center}
+.credit{background:#211b39;border:1px solid #48347c;
+ padding:9px 12px;border-radius:10px;color:#c6b6ff;font-size:12px}
+.avatar{background:var(--purple);border-radius:50%;width:34px;height:34px;
+ display:grid;place-items:center;font-weight:bold}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{width:220px;flex-shrink:0;background:#0d101b;
+ border-right:1px solid var(--line);padding:18px 12px}
+.navtitle{font-size:10px;color:#747e99;letter-spacing:1.5px;
+ margin:18px 10px 8px}
+.nav{width:100%;display:flex;gap:12px;align-items:center;
+ padding:12px;border:0;border-radius:9px;color:#aeb7cc;
+ background:transparent;text-align:left;margin:3px 0;font-size:13px}
+.nav:hover,.nav.active{background:#211c39;color:white}
+.nav.active{border-left:3px solid var(--purple)}
+.main{flex:1;min-width:0;padding:28px;max-width:1400px;margin:auto;width:100%}
+.page{display:none}.page.active{display:block}
+h1{font-size:29px;margin:0 0 8px}
+h2{font-size:19px}
+p{color:var(--muted);line-height:1.6}
+.hero{padding:30px;border-radius:17px;
+ background:linear-gradient(115deg,#241a4d,#172747 60%,#17203c);
+ border:1px solid #44366e;margin-bottom:25px}
+.hero h1{font-size:32px}
+.hero p{max-width:550px;color:#c2c5dc}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;margin:25px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;padding:17px}
+.toolcard{cursor:pointer;transition:.2s}
+.toolcard:hover{border-color:var(--purple);transform:translateY(-2px)}
+.toolicon{width:43px;height:43px;border-radius:12px;
+ background:#282143;display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+.toolcard h3{font-size:15px;margin:5px 0}
+.toolcard p{font-size:12px;margin:5px 0}
+.tag{font-size:10px;background:#25203b;color:#c7b6ff;
+ padding:5px 8px;border-radius:20px;display:inline-block}
+label{display:block;font-size:12px;color:#b5bdd1;margin:16px 0 7px}
+input,textarea,select{width:100%;background:#0b0f1b;color:white;
+ border:1px solid #30384f;border-radius:9px;padding:12px;outline:none}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+.btn{border:0;border-radius:9px;padding:11px 16px;
+ background:linear-gradient(100deg,var(--purple),var(--blue));
+ color:white;font-weight:700}
+.btn.secondary{background:#242a3d;border:1px solid #39425c}
+.btn.full{width:100%;margin-top:18px}
+.btn:disabled{opacity:.5}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.preview{min-height:210px;background:#0b0e19;border:1px dashed #414968;
+ border-radius:12px;display:grid;place-items:center;text-align:center;
+ padding:15px;color:var(--muted);overflow:hidden}
+.preview img,.preview video{max-width:100%;max-height:300px;border-radius:8px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:18px}
+.muted{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat strong{font-size:25px;display:block;margin:10px 0}
+.price{font-size:27px;font-weight:800;margin:12px 0}
+.list{padding-left:18px;color:#c0c6d7;font-size:13px;line-height:2}
+.status{color:var(--green);font-size:12px}
+.table{width:100%;border-collapse:collapse;font-size:12px}
+.table td,.table th{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+.mobilebar{display:none}
+.notice{padding:12px;background:#1c2439;border-radius:9px;
+ font-size:12px;color:#bfc8e0;margin-top:12px}
+@media(max-width:850px){
+ .sidebar{width:65px;padding:12px 6px}
+ .nav{justify-content:center;font-size:0;padding:13px 5px}
+ .nav span{font-size:19px}
+ .navtitle{font-size:0;margin:12px 0}
+ .main{padding:18px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workspace{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .topbar{padding:0 12px}.logo{font-size:20px}
+ .credit{font-size:10px;padding:8px}
+ .main{padding:14px}
+ .hero{padding:20px}.hero h1{font-size:25px}
+ .grid{grid-template-columns:1fr 1fr;gap:9px}
+ .card{padding:12px}
+ .toolcard h3{font-size:13px}
+ .toolcard p{font-size:11px}
+ .formgrid,.stats{grid-template-columns:1fr 1fr}
+ h1{font-size:24px}
+}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">✦ AClipAi</div>
-<div>AI VIDEO STUDIO</div>
+<div class="app">
+<header class="topbar">
+ <div class="logo">AClip<span>Ai</span></div>
+ <div class="topright">
+  <div class="credit">✦ <b id="creditCount">60</b> Credits</div>
+  <div class="avatar">A</div>
+ </div>
 </header>
 
-<nav>
-<button class="tab active" onclick="showPage('home',this)">Home</button>
-<button class="tab" onclick="showPage('clipper',this)">AI Clipper</button>
-<button class="tab" onclick="showPage('script',this)">Script to Video</button>
-<button class="tab" onclick="showPage('editor',this)">Video Editor</button>
-<button class="tab" onclick="showPage('creator',this)">Creator Tools</button>
-<button class="tab" onclick="showPage('plans',this)">Plans</button>
-<button class="tab" onclick="showPage('account',this)">My Account</button>
-<button class="tab hidden" id="adminTab" onclick="showPage('admin',this)">👑 Owner Admin</button>
-</nav>
+<div class="layout">
+<aside class="sidebar">
+ <div class="navtitle">WORKSPACE</div>
+ <button class="nav active" data-page="home"><span>⌂</span> Home</button>
+ <button class="nav" data-page="video"><span>🎬</span> AI Video</button>
+ <button class="nav" data-page="image"><span>🖼️</span> AI Image</button>
+ <button class="nav" data-page="effects"><span>✨</span> AI Effects</button>
+ <button class="nav" data-page="avatar"><span>👤</span> AI Avatar & Lip Sync</button>
+ <button class="nav" data-page="editor"><span>🎞️</span> Video Editor</button>
+ <button class="nav" data-page="clipper"><span>✂️</span> AI Clipper</button>
+ <button class="nav" data-page="creator"><span>🚀</span> Creator Tools</button>
+ <div class="navtitle">ACCOUNT</div>
+ <button class="nav" data-page="plans"><span>💎</span> Plans & Credits</button>
+ <button class="nav" data-page="account"><span>👤</span> My Account</button>
+ <button class="nav" data-page="admin"><span>⚙️</span> Owner Admin</button>
+</aside>
 
-<main>
+<main class="main">
 
-<section id="home" class="page show">
-<h1>Welcome to AClipAi 🚀</h1>
-<p>Your all-in-one AI video creation platform.</p>
-
-<div class="card">
-<h2 id="welcomeUser">Welcome Creator!</h2>
-<p id="connectionStatus">Connecting to AClipAi...</p>
-</div>
-
-<div class="grid">
-<div class="card">
-<h2>🎬 AI Video Clipper</h2>
-<p>Long video se short clips banane ka tool.</p>
-<button onclick="go('clipper')">Open Clipper</button>
-</div>
-
-<div class="card">
-<h2>✍️ Script to Video</h2>
-<p>Text script se video banane ka tool.</p>
-<button onclick="go('script')">Create Video</button>
-</div>
-
-<div class="card">
-<h2>🎨 Video Editor</h2>
-<p>Captions, voice, format aur editing.</p>
-<button onclick="go('editor')">Open Editor</button>
-</div>
-
-<div class="card">
-<h2>📈 Creator Tools</h2>
-<p>Titles, hashtags aur thumbnails.</p>
-<button onclick="go('creator')">Open Tools</button>
-</div>
-</div>
-
-<div class="card">
-<h2>All-in-One AI Studio</h2>
-<p>Upload video, create clips, generate scripts and prepare content for YouTube, Instagram and Facebook.</p>
-</div>
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <span class="tag">✦ YOUR AI CREATIVE STUDIO</span>
+  <h1>Create Anything With AI.</h1>
+  <p>Turn your ideas into cinematic videos, stunning images and creative content with AClipAi.</p>
+  <button class="btn" onclick="showPage('video')">Start Creating →</button>
+ </div>
+ <div class="sectionhead"><h2>Your Workspace</h2><span class="muted">All creative tools</span></div>
+ <div class="grid">
+  <div class="card toolcard" onclick="showPage('video')"><div class="toolicon">🎬</div><h3>AI Video Generator</h3><p>Create videos from text and images.</p><span class="tag">Text to Video</span></div>
+  <div class="card toolcard" onclick="showPage('image')"><div class="toolicon">🖼️</div><h3>AI Image Studio</h3><p>Generate creative AI images.</p><span class="tag">Image Creation</span></div>
+  <div class="card toolcard" onclick="showPage('effects')"><div class="toolicon">✨</div><h3>AI Effects</h3><p>Transform your photos and videos.</p><span class="tag">Creative</span></div>
+  <div class="card toolcard" onclick="showPage('avatar')"><div class="toolicon">👤</div><h3>AI Avatar</h3><p>Avatars, talking photos and lip sync.</p><span class="tag">Avatar</span></div>
+  <div class="card toolcard" onclick="showPage('editor')"><div class="toolicon">🎞️</div><h3>Video Editor</h3><p>Edit and enhance your videos.</p><span class="tag">Editing</span></div>
+  <div class="card toolcard" onclick="showPage('clipper')"><div class="toolicon">✂️</div><h3>AI Clipper</h3><p>Make short-form videos.</p><span class="tag">Shorts & Reels</span></div>
+ </div>
+ <div class="sectionhead"><h2>Account Overview</h2></div>
+ <div class="stats">
+  <div class="card stat"><span class="muted">Available Credits</span><strong id="homeCredits">60</strong><span class="status">Demo balance</span></div>
+  <div class="card stat"><span class="muted">Video Jobs</span><strong id="jobCount">0</strong><span class="muted">This session</span></div>
+  <div class="card stat"><span class="muted">Current Plan</span><strong style="font-size:19px">Free</strong><span class="muted">Demo account</span></div>
+ </div>
 </section>
 
-<section id="clipper" class="page">
-<h1>🎬 AI Video Clipper</h1>
-<div class="card">
-<h2>Upload Long Video</h2>
-<input type="file" id="longVideo" accept="video/*">
-<video id="videoPreview" controls style="width:100%;max-height:300px;display:none"></video>
-
-<label>Number of clips</label>
-<select><option>5 Clips</option><option>10 Clips</option><option>15 Clips</option><option>20 Clips</option></select>
-
-<label>Clip duration</label>
-<select><option>30 Seconds</option><option>45 Seconds</option><option>60 Seconds</option><option>90 Seconds</option></select>
-
-<label>Video format</label>
-<select><option>9:16 Shorts / Reels</option><option>16:9 YouTube</option><option>1:1 Square</option></select>
-
-<label>Caption language</label>
-<select><option>Hindi</option><option>Hinglish</option><option>English</option></select>
-
-<button class="primary" onclick="demo('AI Clipper')">Find Best Moments & Create Clips</button>
-</div>
+<!-- VIDEO -->
+<section class="page" id="video">
+ <h1>AI Video Studio</h1>
+ <p>Create cinematic videos from your imagination.</p>
+ <div class="workspace">
+ <div class="card">
+  <label>Generation Mode</label>
+  <select id="videoMode">
+   <option>Text to Video</option>
+   <option>Image to Video</option>
+   <option>First Frame + Last Frame</option>
+   <option>Reference to Video</option>
+   <option>Video Extend</option>
+   <option>Video Modify / Restyle</option>
+   <option>Video Transition</option>
+  </select>
+  <label>Describe Your Video</label>
+  <textarea id="videoPrompt" placeholder="A cinematic realistic scene of a warrior walking through an ancient kingdom, dramatic lighting..."></textarea>
+  <div class="formgrid">
+   <div><label>Duration</label><select id="duration"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option></select></div>
+   <div><label>Aspect Ratio</label><select id="ratio"><option>9:16</option><option>16:9</option><option>1:1</option></select></div>
+   <div><label>Style</label><select id="style"><option>Realistic Cinematic</option><option>3D Animation</option><option>2D Animation</option><option>Anime</option><option>Hollywood</option><option>Documentary</option></select></div>
+   <div><label>Quality</label><select><option>Standard</option><option>HD</option><option>High Quality</option></select></div>
+  </div>
+  <label>Upload Reference Image (optional)</label>
+  <input type="file" id="videoFile" accept="image/*,video/*">
+  <button class="btn full" onclick="generate('video')">✦ Generate AI Video</button>
+  <div class="notice">Demo interface: Real video generation requires an AI model/API connection.</div>
+ </div>
+ <div class="card">
+  <h3>Generation Preview</h3>
+  <div class="preview" id="videoPreview">🎬<br> Your video preview will appear here.</div>
+  <p class="muted">Your generated creations will appear in your project history after API integration.</p>
+ </div>
+ </div>
 </section>
 
-<section id="script" class="page">
-<h1>✍️ Script to Smooth Video</h1>
-<div class="card">
-<h2>Write Your Script</h2>
-<textarea placeholder="Yahan apni story ya video script likho..."></textarea>
-
-<label>Video duration</label>
-<select>
-<option>1 Minute</option><option>3 Minutes</option><option>5 Minutes</option>
-<option>10 Minutes</option><option>Script ke hisaab se</option>
-</select>
-
-<label>Video style</label>
-<select>
-<option>Hollywood Cinematic</option><option>Realistic</option>
-<option>2D Cartoon</option><option>3D Animation</option>
-<option>Love Story</option><option>Gaming</option><option>Documentary</option>
-</select>
-
-<label>AI Voice</label>
-<select>
-<option>Hindi Male</option><option>Hindi Female</option>
-<option>English Male</option><option>English Female</option><option>No Voice</option>
-</select>
-
-<label>Animation</label>
-<select>
-<option>Smooth Animation</option><option>Realistic Movement</option>
-<option>Character Lip Sync</option><option>Cinematic Transitions</option>
-</select>
-
-<label>Aspect Ratio</label>
-<select><option>9:16 Shorts</option><option>16:9 Landscape</option><option>1:1 Square</option></select>
-
-<button class="primary" onclick="demo('Script to Video')">Generate AI Video</button>
-</div>
+<!-- IMAGE -->
+<section class="page" id="image">
+ <h1>AI Image Studio</h1><p>Create images from text prompts.</p>
+ <div class="workspace">
+ <div class="card">
+  <label>Image Prompt</label>
+  <textarea id="imagePrompt" placeholder="Describe the image you want to create..."></textarea>
+  <label>Image Style</label>
+  <select><option>Realistic</option><option>3D Art</option><option>Anime</option><option>Digital Art</option><option>Cinematic</option></select>
+  <label>Aspect Ratio</label>
+  <select><option>1:1</option><option>9:16</option><option>16:9</option></select>
+  <label>Reference Image</label><input type="file" accept="image/*" id="imageFile">
+  <button class="btn full" onclick="generate('image')">✦ Generate AI Image</button>
+  <div class="notice">Connect an image-generation API to enable actual generation.</div>
+ </div>
+ <div class="card"><h3>Image Preview</h3><div class="preview" id="imagePreview">🖼️<br>Your image will appear here.</div></div>
+ </div>
 </section>
 
-<section id="editor" class="page">
-<h1>🎨 AI Video Editor</h1>
-<div class="card">
-<h2>Upload Video for Editing</h2>
-<input type="file" accept="video/*">
-
-<label>Subtitles</label>
-<select><option>Auto Hindi Captions</option><option>Hinglish Captions</option><option>English Captions</option><option>Off</option></select>
-
-<label>Voice Over</label>
-<select><option>Hindi Male AI Voice</option><option>Hindi Female AI Voice</option><option>English AI Voice</option><option>Original Audio</option></select>
-
-<label>Background Music</label>
-<select><option>Cinematic</option><option>Emotional</option><option>Motivational</option><option>Gaming</option><option>No Music</option></select>
-
-<label>Transitions</label>
-<select><option>Smooth</option><option>Cinematic</option><option>Fade</option><option>Zoom</option></select>
-
-<label>Output Quality</label>
-<select><option>720p</option><option>1080p Full HD</option><option>4K (if supported)</option></select>
-
-<button class="primary" onclick="demo('Video Editor')">Apply Editing</button>
-</div>
+<!-- EFFECTS -->
+<section class="page" id="effects">
+ <h1>AI Effects Studio</h1><p>Choose an effect for your creative project.</p>
+ <div class="grid">
+  <div class="card toolcard"><div class="toolicon">🎭</div><h3>Character Transform</h3><p>Transform character appearance.</p></div>
+  <div class="card toolcard"><div class="toolicon">🌌</div><h3>Fantasy World</h3><p>Explore fantasy visual effects.</p></div>
+  <div class="card toolcard"><div class="toolicon">🎥</div><h3>Cinematic Look</h3><p>Movie-inspired visual style.</p></div>
+  <div class="card toolcard"><div class="toolicon">🌧️</div><h3>Weather Effects</h3><p>Rain, snow and dramatic scenes.</p></div>
+  <div class="card toolcard"><div class="toolicon">💫</div><h3>Motion Effects</h3><p>Dynamic movement effects.</p></div>
+  <div class="card toolcard"><div class="toolicon">🎨</div><h3>Art Styles</h3><p>Convert images into new styles.</p></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <label>Upload Your Image or Video</label><input type="file" accept="image/*,video/*">
+  <label>Effect Prompt</label><textarea placeholder="Describe the effect you want..."></textarea>
+  <button class="btn full" onclick="alert('AI Effects API connection is required.')">Apply AI Effect</button>
+ </div>
 </section>
 
-<section id="creator" class="page">
-<h1>📈 Creator Tools</h1>
-<div class="grid">
-
-<div class="card">
-<h2>Thumbnail Maker</h2>
-<input type="text" placeholder="Thumbnail text">
-<button onclick="demo('Thumbnail Maker')">Create Thumbnail</button>
-</div>
-
-<div class="card">
-<h2>Title Generator</h2>
-<textarea placeholder="Video topic"></textarea>
-<button onclick="demo('Title Generator')">Generate Titles</button>
-</div>
-
-<div class="card">
-<h2>Hashtag Generator</h2>
-<input placeholder="Video topic">
-<button onclick="demo('Hashtag Generator')">Generate Hashtags</button>
-</div>
-
-<div class="card">
-<h2>AI Script Writer</h2>
-<textarea placeholder="Video topic likho"></textarea>
-<button onclick="demo('AI Script Writer')">Write Script</button>
-</div>
-
-</div>
+<!-- AVATAR -->
+<section class="page" id="avatar">
+ <h1>AI Avatar & Lip Sync</h1><p>Build talking characters and voice-driven videos.</p>
+ <div class="workspace">
+ <div class="card">
+  <label>Upload Character Image</label><input type="file" accept="image/*">
+  <label>Upload Audio</label><input type="file" accept="audio/*">
+  <label>Or Enter Your Script</label><textarea placeholder="Enter dialogue for your AI character..."></textarea>
+  <label>Voice Language</label><select><option>Hindi</option><option>English</option><option>Hinglish</option></select>
+  <label>Voice</label><select><option>Male</option><option>Female</option></select>
+  <button class="btn full" onclick="alert('Lip Sync API connection is required.')">Create Talking Avatar</button>
+ </div>
+ <div class="card"><h3>Avatar Preview</h3><div class="preview">👤<br>Avatar preview</div></div>
+ </div>
 </section>
 
-<section id="plans" class="page">
-<h1>💎 Subscription Plans</h1>
-<div class="card">
-<h2>👑 Owner Lifetime Free</h2>
-<p>Verified platform owner ke liye Lifetime Free account plan.</p>
-</div>
-
-<p>Other users ke liye proposed subscription plans:</p>
-
-<div class="grid">
-<div class="card"><h2>Daily</h2><h1>₹49</h1><p>Daily access plan</p><button onclick="demo('Daily Plan')">Choose Plan</button></div>
-<div class="card"><h2>Weekly</h2><h1>₹199</h1><p>7 days access</p><button onclick="demo('Weekly Plan')">Choose Plan</button></div>
-<div class="card"><h2>Monthly</h2><h1>₹499</h1><p>30 days access</p><button onclick="demo('Monthly Plan')">Choose Plan</button></div>
-<div class="card"><h2>Yearly</h2><h1>₹2999</h1><p>365 days access</p><button onclick="demo('Yearly Plan')">Choose Plan</button></div>
-</div>
+<!-- EDITOR -->
+<section class="page" id="editor">
+ <h1>AI Video Editor</h1><p>Prepare your video for professional publishing.</p>
+ <div class="card">
+  <label>Upload Video</label><input type="file" accept="video/*">
+  <div class="formgrid">
+   <div><label>Resolution</label><select><option>720p</option><option>1080p</option><option>4K</option></select></div>
+   <div><label>Format</label><select><option>9:16 Shorts</option><option>16:9 Landscape</option><option>1:1 Square</option></select></div>
+   <div><label>Subtitles</label><select><option>Hindi</option><option>Hinglish</option><option>English</option></select></div>
+   <div><label>Editing Style</label><select><option>Cinematic</option><option>Gaming</option><option>Social Media</option></select></div>
+  </div>
+  <label>Editing Instructions</label><textarea placeholder="Add subtitles, transitions, music, voiceover..."></textarea>
+  <button class="btn full" onclick="alert('Video editing engine connection is required.')">Start Editing</button>
+ </div>
 </section>
 
-<section id="account" class="page">
-<h1>👤 My Account</h1>
-
-<div class="card" id="authBox">
-<h2>Create Account / Login</h2>
-
-<label>Email</label>
-<input type="email" id="authEmail" placeholder="Your email" autocomplete="email">
-
-<label>Password</label>
-<input type="password" id="authPassword" placeholder="Password (minimum 6 characters)" autocomplete="current-password">
-
-<button class="primary" onclick="registerUser()">Create Account</button>
-<button onclick="loginUser()">Login</button>
-
-<div id="authMessage" class="status" style="display:none"></div>
-</div>
-
-<div class="card hidden" id="loggedBox">
-<h2>Account Details</h2>
-<p>Email: <strong id="userEmail"></strong></p>
-<p id="userPlan">Plan: Not activated</p>
-<p id="ownerStatus">Account type: Creator</p>
-<button onclick="logoutUser()">Logout</button>
-</div>
+<!-- CLIPPER -->
+<section class="page" id="clipper">
+ <h1>AI Clipper</h1><p>Turn long videos into short-form content.</p>
+ <div class="card">
+  <label>Video Link (only videos you own or have permission to use)</label>
+  <input placeholder="Paste your video URL">
+  <label>Or Upload Your Video</label><input type="file" accept="video/*">
+  <div class="formgrid">
+   <div><label>Number of Clips</label><select><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
+   <div><label>Clip Duration</label><select><option>30 seconds</option><option>45 seconds</option><option>60 seconds</option><option>90 seconds</option></select></div>
+   <div><label>Captions</label><select><option>Hindi</option><option>Hinglish</option><option>English</option></select></div>
+   <div><label>Format</label><select><option>9:16</option><option>16:9</option><option>1:1</option></select></div>
+  </div>
+  <button class="btn full" onclick="alert('AI Clipper processing API is required.')">✂️ Find Viral Moments</button>
+  <div class="notice">Video ownership and platform permissions must be respected.</div>
+ </div>
 </section>
 
-<section id="admin" class="page">
-<h1>👑 Owner Admin Dashboard</h1>
-<div class="card">
-<h2>Owner Verification</h2>
-<p id="adminIdentity">Checking owner access...</p>
-</div>
-
-<div class="grid">
-<div class="card"><h2>👥 Users</h2><p>User management</p><button onclick="demo('User Management')">Manage Users</button></div>
-<div class="card"><h2>💎 Plans</h2><p>Subscription management</p><button onclick="demo('Subscription Management')">Manage Plans</button></div>
-<div class="card"><h2>💳 Payments</h2><p>Payment records</p><button onclick="demo('Payment Records')">View Payments</button></div>
-<div class="card"><h2>🚫 User Access</h2><p>Approve or block users</p><button onclick="demo('User Access')">Manage Access</button></div>
-<div class="card"><h2>⚙️ AI Limits</h2><p>AI usage settings</p><button onclick="demo('AI Usage Limits')">Manage Limits</button></div>
-<div class="card"><h2>🎬 Video Jobs</h2><p>Monitor video jobs</p><button onclick="demo('Video Jobs')">Monitor Jobs</button></div>
-</div>
+<!-- CREATOR -->
+<section class="page" id="creator">
+ <h1>Creator Tools</h1><p>Everything you need for your next upload.</p>
+ <div class="grid">
+  <div class="card"><h3>📝 AI Script Writer</h3><textarea placeholder="Enter your video topic..."></textarea><button class="btn full" onclick="alert('Script AI connection required.')">Write Script</button></div>
+  <div class="card"><h3>🔥 Title Generator</h3><input placeholder="Enter your video topic"><button class="btn full" onclick="alert('Title AI connection required.')">Generate Titles</button></div>
+  <div class="card"><h3># Hashtag Generator</h3><input placeholder="Enter your niche"><button class="btn full" onclick="alert('Hashtag AI connection required.')">Generate Hashtags</button></div>
+  <div class="card"><h3>🖼️ Thumbnail Maker</h3><input placeholder="Thumbnail topic"><button class="btn full" onclick="alert('Thumbnail AI connection required.')">Create Thumbnail</button></div>
+ </div>
 </section>
 
-<div id="message" class="status" style="display:none"></div>
+<!-- PLANS -->
+<section class="page" id="plans">
+ <h1>Plans & Credits</h1><p>Choose a plan that matches your creativity.</p>
+ <div class="grid">
+  <div class="card"><span class="tag">STARTER</span><h2>Free Demo</h2><div class="price">₹0</div><ul class="list"><li>Limited demo credits</li><li>Basic interface access</li><li>Limited generations</li></ul><button class="btn secondary full">Current Demo Plan</button></div>
+  <div class="card" style="border-color:#795ce3"><span class="tag">POPULAR</span><h2>Creator</h2><div class="price">₹999</div><p>14 days</p><ul class="list"><li>Paid generation credits</li><li>Creator tools</li><li>Priority queue (if supported)</li></ul><button class="btn full" onclick="alert('Razorpay payment integration required.')">Choose Creator</button></div>
+  <div class="card"><span class="tag">PRO</span><h2>Professional</h2><div class="price">₹1499</div><p>28 days</p><ul class="list"><li>Higher credit allowance</li><li>Advanced tools</li><li>More projects</li></ul><button class="btn full" onclick="alert('Razorpay payment integration required.')">Choose Pro</button></div>
+ </div>
+ <div class="notice">Prices and credit allowances are sample interface values. Final plans must be configured with real API costs and payment verification.</div>
+</section>
 
+<!-- ACCOUNT -->
+<section class="page" id="account">
+ <h1>My Account</h1><p>Your AClipAi profile and activity.</p>
+ <div class="card">
+  <div class="avatar">A</div>
+  <h2>Creator Account</h2>
+  <p>Account: Demo User</p>
+  <p>Plan: Free Demo</p>
+  <p>Credits: <b id="accountCredits">60</b></p>
+  <button class="btn" onclick="showPage('plans')">Upgrade Plan</button>
+ </div>
+ <div class="notice">Real login, profile and subscription details will be connected to Supabase.</div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="admin">
+ <h1>Owner Admin Dashboard</h1>
+ <p>Management interface preview.</p>
+ <div class="notice">Security: This is only a frontend preview. Real owner access must be verified on the server using Supabase authentication and database permissions.</div>
+ <div class="stats" style="margin-top:15px">
+  <div class="card stat">Total Users<strong>0</strong></div>
+  <div class="card stat">Payments<strong>0</strong></div>
+  <div class="card stat">Video Jobs<strong id="adminJobs">0</strong></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Platform Management</h3>
+  <table class="table">
+   <tr><th>Module</th><th>Status</th></tr>
+   <tr><td>User Management</td><td class="status">Interface Ready</td></tr>
+   <tr><td>Plans & Credits</td><td class="status">Interface Ready</td></tr>
+   <tr><td>Payment Management</td><td class="status">Backend Needed</td></tr>
+   <tr><td>AI Models & Limits</td><td class="status">Backend Needed</td></tr>
+   <tr><td>Video Jobs</td><td class="status">Backend Needed</td></tr>
+  </table>
+ </div>
+</section>
 </main>
-
-<footer>
-AClipAi © 2026 | AI Video Studio
-<p class="small">Secure authentication powered by Supabase.</p>
-<p class="small">AI processing and payment gateway integration are future steps.</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</div>
+</div>
 
 <script>
-const SUPABASE_URL = "https://wzlvsnrepomhhhajdgyd.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xh8MCQ1-EHREnAkbaSevsA_KG0V5nGn";
+let credits=60;
+let jobs=0;
 
-const sb = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_PUBLISHABLE_KEY
-);
-
-let currentUser = null;
-let isOwner = false;
-
-function showPage(id,btn){
-if(id === "admin" && !isOwner){
-alert("Owner access only.");
-return;
-}
-
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.remove("show");
-});
-
-document.getElementById(id).classList.add("show");
-
-document.querySelectorAll(".tab").forEach(b=>{
-b.classList.remove("active");
-});
-
-if(btn) btn.classList.add("active");
-window.scrollTo(0,0);
-}
-
-function go(id){
-let tab = document.querySelector('.tab[onclick*="'+id+'"]');
-showPage(id,tab);
-}
-
-function showAuthMessage(message){
-const box = document.getElementById("authMessage");
-box.style.display = "block";
-box.innerText = message;
-}
-
-function demo(name){
-const m = document.getElementById("message");
-m.style.display = "block";
-m.innerText = name + " ka interface ready hai. Asli AI processing ke liye AI backend connect karna baaki hai.";
-m.scrollIntoView({behavior:"smooth"});
-}
-
-async function registerUser(){
-const email = document.getElementById("authEmail").value.trim();
-const password = document.getElementById("authPassword").value;
-
-if(!email || !password){
-showAuthMessage("Email aur password dono bharo.");
-return;
-}
-
-if(password.length < 6){
-showAuthMessage("Password minimum 6 characters ka hona chahiye.");
-return;
-}
-
-showAuthMessage("Account create ho raha hai...");
-
-const {data,error} = await sb.auth.signUp({
-email:email,
-password:password
-});
-
-if(error){
-showAuthMessage("Error: " + error.message);
-return;
-}
-
-if(data.session){
-await refreshAuth();
-showAuthMessage("Account successfully created!");
-}else{
-showAuthMessage("Account request successful. Email verification link check karo, phir login karo.");
-}
-}
-
-async function loginUser(){
-const email = document.getElementById("authEmail").value.trim();
-const password = document.getElementById("authPassword").value;
-
-if(!email || !password){
-showAuthMessage("Email aur password bharo.");
-return;
-}
-
-showAuthMessage("Login ho raha hai...");
-
-const {data,error} = await sb.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error){
-showAuthMessage("Login failed: " + error.message);
-return;
-}
-
-await refreshAuth();
-showAuthMessage("Login successful!");
-}
-
-async function logoutUser(){
-const {error} = await sb.auth.signOut();
-
-if(error){
-alert(error.message);
-return;
-}
-
-currentUser = null;
-isOwner = false;
-updateAccountUI();
-go("home");
-alert("Logout successful.");
-}
-
-async function checkOwner(user){
-isOwner = false;
-if(!user) return;
-
-const {data,error} = await sb
-.from("owner_admins")
-.select("user_id")
-.eq("user_id",user.id)
-.maybeSingle();
-
-if(error){
-console.error("Owner check failed:",error.message);
-document.getElementById("adminIdentity").innerText =
-"Owner verification unavailable. Check database permissions.";
-return;
-}
-
-isOwner = !!data;
-}
-
-function updateAccountUI(){
-const authBox = document.getElementById("authBox");
-const loggedBox = document.getElementById("loggedBox");
-const adminTab = document.getElementById("adminTab");
-const userPlan = document.getElementById("userPlan");
-
-if(currentUser){
-authBox.classList.add("hidden");
-loggedBox.classList.remove("hidden");
-
-document.getElementById("userEmail").innerText = currentUser.email || "";
-document.getElementById("welcomeUser").innerText = "Welcome " + (currentUser.email || "Creator");
-document.getElementById("connectionStatus").innerText = "Supabase connected. You are logged in.";
-
-if(isOwner){
-userPlan.innerText = "Plan: LIFETIME FREE 👑";
-userPlan.classList.add("owner-plan");
-
-document.getElementById("ownerStatus").innerText =
-"Account type: OWNER ADMIN 👑";
-
-adminTab.classList.remove("hidden");
-
-document.getElementById("adminIdentity").innerText =
-"Owner verified: " + currentUser.email;
-}else{
-userPlan.innerText = "Plan: Not activated";
-userPlan.classList.remove("owner-plan");
-
-document.getElementById("ownerStatus").innerText =
-"Account type: Creator";
-
-adminTab.classList.add("hidden");
-}
-}else{
-authBox.classList.remove("hidden");
-loggedBox.classList.add("hidden");
-adminTab.classList.add("hidden");
-
-userPlan.innerText = "Plan: Not activated";
-userPlan.classList.remove("owner-plan");
-
-document.getElementById("welcomeUser").innerText = "Welcome Creator!";
-document.getElementById("connectionStatus").innerText = "Please login or create an account.";
-document.getElementById("adminIdentity").innerText = "Login required.";
-}
-}
-
-async function refreshAuth(){
-const {data,error} = await sb.auth.getSession();
-
-if(error){
-console.error(error.message);
-return;
-}
-
-currentUser = data.session ? data.session.user : null;
-
-if(currentUser){
-await checkOwner(currentUser);
-}else{
-isOwner = false;
-}
-
-updateAccountUI();
-}
-
-sb.auth.onAuthStateChange((event,session)=>{
-setTimeout(async()=>{
-currentUser = session ? session.user : null;
-
-if(currentUser){
-await checkOwner(currentUser);
-}else{
-isOwner = false;
-}
-
-updateAccountUI();
-},0);
-});
-
-document.getElementById("longVideo").addEventListener("change",function(){
-const file = this.files[0];
-
-if(file){
-const video = document.getElementById("videoPreview");
-video.src = URL.createObjectURL(file);
-video.style.display = "block";
-}
-});
-
-refreshAuth();
-</script>
-
-</body>
-</html>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page)page.classList.add('active');
+ const nav=document.querySelector('.nav[data-page="'+id+'"]
